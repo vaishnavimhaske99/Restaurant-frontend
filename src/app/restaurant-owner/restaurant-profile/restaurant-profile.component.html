@@ -1,0 +1,120 @@
+
+<div class="restaurant-layout">
+
+  <aside class="profile-sidebar">
+    <h2>Restaurant<span>Pro</span></h2>
+    <p class="sidebar-label">RESTAURANT SETUP</p>
+
+    <a class="active">🏪 Restaurant Profile</a>
+    <a>🎨 Branding & Images</a>
+    <a>📍 Location & Contact</a>
+    <a>🍽️ Menu Management</a>
+    <a>🛎️ Services & Facilities</a>
+    <a>👁️ Customer Preview</a>
+
+    <div class="sidebar-bottom">
+      <p>Profile Completion</p>
+      <div class="progress"><span></span></div>
+      <small>Getting started</small>
+    </div>
+  </aside>
+
+  <main class="profile-main">
+
+    <header class="topbar">
+      <div>
+        <h2>Restaurant Setup</h2>
+        <p>Build your restaurant's digital presence.</p>
+      </div>
+      <span class="pending-badge">Pending Approval</span>
+    </header>
+
+    <div class="setup-heading">
+      <h2>Create Your Restaurant Profile</h2>
+      <p>Enter your business information to get started.</p>
+    </div>
+
+    <section class="profile-card">
+      <h3>01. Restaurant Information</h3>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Restaurant Name *</label>
+          <input [(ngModel)]="restaurant.restaurantName"
+            name="restaurantName" placeholder="Enter restaurant name">
+        </div>
+
+        <div class="form-group">
+          <label>Restaurant Type *</label>
+          <select [(ngModel)]="restaurant.restaurantType" name="restaurantType">
+            <option value="">Select Type</option>
+            <option value="RESTAURANT">Restaurant</option>
+            <option value="CAFE">Cafe</option>
+            <option value="HOTEL">Hotel</option>
+            <option value="BAKERY">Bakery</option>
+            <option value="FAST_FOOD">Fast Food</option>
+          </select>
+        </div>
+
+        <div class="form-group full-width">
+          <label>About Restaurant</label>
+          <textarea [(ngModel)]="restaurant.description"
+            name="description" placeholder="Tell customers about your restaurant..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="profile-card">
+      <h3>02. Contact & Location</h3>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Business Email *</label>
+          <input type="email" [(ngModel)]="restaurant.email"
+            name="email" placeholder="business@example.com">
+        </div>
+
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" [(ngModel)]="restaurant.phone"
+            name="phone" placeholder="Enter phone number">
+        </div>
+
+        <div class="form-group">
+          <label>Country *</label>
+          <input [(ngModel)]="restaurant.country"
+            name="country" placeholder="Country">
+        </div>
+
+        <div class="form-group">
+          <label>City *</label>
+          <input [(ngModel)]="restaurant.city"
+            name="city" placeholder="City">
+        </div>
+
+        <div class="form-group full-width">
+          <label>Full Business Address *</label>
+          <textarea [(ngModel)]="restaurant.address"
+            name="address" placeholder="Enter complete address"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="profile-card">
+      <h3>03. Restaurant Services</h3>
+
+      <div class="service-grid">
+        <label><input type="checkbox" [(ngModel)]="restaurant.dineIn" name="dineIn"> Dine-in</label>
+        <label><input type="checkbox" [(ngModel)]="restaurant.takeaway" name="takeaway"> Takeaway</label>
+        <label><input type="checkbox" [(ngModel)]="restaurant.homeDelivery" name="homeDelivery"> Home Delivery</label>
+      </div>
+    </section>
+
+    <div class="form-actions">
+      <button type="button" class="save-btn" (click)="saveProfile()">
+        Save Restaurant Profile
+      </button>
+    </div>
+
+  </main>
+</div>

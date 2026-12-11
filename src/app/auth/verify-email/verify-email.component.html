@@ -1,0 +1,36 @@
+
+<div class="verify-email-container">
+
+  <h2>Verify Your Email</h2>
+
+  <p>
+    Enter your registered email address to receive a verification link.
+  </p>
+
+  <form (ngSubmit)="verifyEmail()" #emailForm="ngForm">
+
+    <div>
+      <label>Email Address</label>
+
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        placeholder="Enter your email"
+        required>
+    </div>
+
+    <button type="submit" [disabled]="emailForm.invalid">
+      Send Verification Link
+    </button>
+
+  </form>
+
+  <button
+    type="button"
+    class="resend-button"
+    (click)="resendVerificationEmail()">
+    Resend Verification Email
+  </button>
+
+</div>
